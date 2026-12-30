@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b111a;font-family:Ca
 #lapBox{left:20px;top:18px;padding:10px 16px;display:flex;gap:18px;font-weight:800;font-size:14px}
 #lapBox b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 #countdown{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;font-weight:900;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6);transition:opacity .3s;opacity:0}
-#pads{position:absolute;inset:0;pointer-events:none}
+#pads{position:absolute;inset:0;pointer-events:none;z-index:5}
 .pad{position:absolute;pointer-events:auto;display:grid;place-items:center;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);font-weight:900;font-size:26px;color:#fff;transition:transform .08s,background .08s}
 .pad.press{transform:scale(.94);background:rgba(255,255,255,.28)}
 #padLeft{left:16px;bottom:100px;width:86px;height:86px}
@@ -27,10 +27,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b111a;font-family:Ca
 #padGas{right:16px;bottom:150px;width:96px;height:96px;background:rgba(90,200,120,.28)}
 #padBrake{right:120px;bottom:100px;width:76px;height:76px;background:rgba(220,90,90,.26)}
 #padDrift{left:16px;bottom:200px;width:76px;height:76px;background:rgba(255,200,90,.24);font-size:15px}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 52%,rgba(0,0,0,.34) 100%)}
+#result{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(6,10,16,.62);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+#resultCard{width:82%;max-width:330px;padding:22px 20px;border-radius:24px;background:linear-gradient(180deg,rgba(18,28,42,.96),rgba(10,16,26,.96));border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:center}
+#resTag{font-size:15px;font-weight:800;color:#8fd0ff;letter-spacing:.5px}
+#resTime{font-size:58px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+#resBestLine{font-size:14px;font-weight:700;opacity:.7;margin-bottom:16px}
+#resBest{font-weight:900;opacity:1;font-variant-numeric:tabular-nums}
+#resBtn{pointer-events:auto;display:inline-block;padding:14px 34px;border-radius:18px;background:linear-gradient(180deg,#3ecf7a,#22a55c);color:#04140a;font-weight:900;font-size:19px;border:0;font-family:inherit;box-shadow:0 8px 20px rgba(34,165,92,.4)}
+#resBtn:active{transform:scale(.96)}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
+<div id="vig"></div>
 <div id="hud">
   <div class="panel" id="lapBox">
     <div>اللفة<b id="lap">1</b></div>
@@ -39,6 +49,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b111a;font-family:Ca
   </div>
   <div class="panel" id="speedBox"><div id="speed">0</div><div class="u">كم/س</div></div>
   <div id="countdown"></div>
+  <div id="result">
+    <div id="resultCard">
+      <div id="resTag">لفة مكتملة</div>
+      <div id="resTime">0:00</div>
+      <div id="resBestLine">أفضل وقت: <span id="resBest">--:--</span></div>
+      <button id="resBtn">لفة تانية</button>
+    </div>
+  </div>
   <div id="pads">
     <div class="pad" id="padLeft">◀</div>
     <div class="pad" id="padRight">▶</div>
